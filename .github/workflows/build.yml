@@ -1,0 +1,70 @@
+# Automatischer Build: Bei jedem Hochladen (push) baut GitHub das Plugin
+# fuer macOS, Windows und Linux, laesst die Tests laufen und stellt die
+# fertigen Dateien unter "Actions" -> letzter Lauf -> "Artifacts" bereit.
+
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            artifact: Modalis-macOS
+          - os: windows-latest
+            artifact: Modalis-Windows
+          - os: ubuntu-latest
+            artifact: Modalis-Linux
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Konfigurieren
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Bauen
+        run: cmake --build build --config Release
+
+      - name: Testen
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Testen als Intel-Mac (Rosetta)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          softwareupdate --install-rosetta --agree-to-license || true
+          arch -x86_64 ./build/modalis_tests
+          arch -x86_64 ./build/modalis_host_test build/Modalis.clap/Contents/MacOS/Modalis
+
+      - name: Paket schnueren (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          lipo -info build/Modalis.clap/Contents/MacOS/Modalis
+          codesign --force --deep --sign - build/Modalis.clap
+          mkdir dist
+          ditto -c -k --keepParent build/Modalis.clap dist/Modalis.clap.zip
+
+      - name: Paket schnueren (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir dist
+          cp build/Release/Modalis.clap dist/
+
+      - name: Paket schnueren (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir dist
+          cp build/Modalis.clap dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/*
