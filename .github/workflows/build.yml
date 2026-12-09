@@ -40,6 +40,13 @@ jobs:
         run: |
           lipo -info build/Modalis.clap/Contents/MacOS/Modalis
           codesign --force --deep --sign - build/Modalis.clap
+          echo "--- Diagnose ---"
+          ls -laR build/Modalis.clap
+          plutil -p build/Modalis.clap/Contents/Info.plist
+          codesign -dvv build/Modalis.clap 2>&1
+          otool -l build/Modalis.clap/Contents/MacOS/Modalis | grep -A4 LC_BUILD_VERSION | head -12
+          otool -L build/Modalis.clap/Contents/MacOS/Modalis
+          ./build/modalis_bundle_test build/Modalis.clap
           mkdir dist
           ditto -c -k --keepParent build/Modalis.clap dist/Modalis.clap.zip
 
