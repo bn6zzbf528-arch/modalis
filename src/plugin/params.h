@@ -18,6 +18,7 @@ enum ParamId : uint32_t {
   P_CLICK_LEVEL = 5,
   P_MIX = 6,
   P_OUTPUT = 7,
+  P_STEREO = 8,
   // Seite "Spielweise"
   P_MIDI_ON = 10,
   P_CLICK_ON = 11,

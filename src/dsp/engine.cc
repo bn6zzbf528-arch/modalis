@@ -209,6 +209,21 @@ void Engine::RenderBlock(const EngineParams& p, const float* in_l, const float* 
     t.Process(tone_in, wet_l, wet_r, size, tone_gain_);
   }
 
+  // --- 5a. Stereobreite --------------------------------------------------------
+  // Rings gibt ungerade Moden am ODD-, gerade am EVEN-Ausgang aus. Steckt nur
+  // ein Kabel, kommt die Summe heraus. "Stereo" blendet zwischen beidem:
+  // 0 = Summe auf beiden Seiten, 1 = harte Trennung wie Rings mit zwei Kabeln.
+  // Wichtig, weil Position = 50 % die geraden Moden ausloescht (Anschlag in
+  // der Mitte) - bei harter Trennung waere rechts dann fast still.
+  {
+    const float cross = 1.0f - std::clamp(p.stereo, 0.0f, 1.0f);
+    for (size_t j = 0; j < size; ++j) {
+      const float odd = wet_l[j], even = wet_r[j];
+      wet_l[j] = odd + cross * even;
+      wet_r[j] = even + cross * odd;
+    }
+  }
+
   // --- 5. Limiter (aus Rings, Vorverstaerkung 1,4 wie im Modal-Modus) ----------
   for (size_t j = 0; j < size; ++j) {
     const float l_pre = wet_l[j] * 1.4f;

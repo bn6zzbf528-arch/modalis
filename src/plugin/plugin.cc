@@ -42,10 +42,11 @@ std::vector<ParamDef> BuildParamTable() {
       {P_BRIGHTNESS, "Brightness", "Resonator", 0, 1, 0.5, KIND_CONTINUOUS, UNIT_PERCENT},
       {P_DAMPING, "Damping", "Resonator", 0, 1, 0.5, KIND_CONTINUOUS, UNIT_PERCENT},
       {P_POSITION, "Position", "Resonator", 0, 1, 0.5, KIND_CONTINUOUS, UNIT_PERCENT},
-      {P_INPUT_GAIN, "Eingang", "Resonator", -24, 24, 0, KIND_CONTINUOUS, UNIT_DB},
-      {P_CLICK_LEVEL, "Klick", "Resonator", 0, 1, 0.7, KIND_CONTINUOUS, UNIT_PERCENT},
-      {P_MIX, "Mix", "Resonator", 0, 1, 1, KIND_CONTINUOUS, UNIT_PERCENT},
-      {P_OUTPUT, "Ausgang", "Resonator", -24, 12, 0, KIND_CONTINUOUS, UNIT_DB},
+      {P_INPUT_GAIN, "Eingang", "Pegel", -24, 24, 0, KIND_CONTINUOUS, UNIT_DB},
+      {P_CLICK_LEVEL, "Klick", "Pegel", 0, 1, 0.7, KIND_CONTINUOUS, UNIT_PERCENT},
+      {P_MIX, "Mix", "Pegel", 0, 1, 1, KIND_CONTINUOUS, UNIT_PERCENT},
+      {P_OUTPUT, "Ausgang", "Pegel", -24, 12, 0, KIND_CONTINUOUS, UNIT_DB},
+      {P_STEREO, "Stereo", "Pegel", 0, 1, 0.25, KIND_CONTINUOUS, UNIT_PERCENT},
 
       {P_MIDI_ON, "MIDI", "Spielweise", 0, 1, 1, KIND_BOOL, UNIT_NONE},
       {P_CLICK_ON, "Klick an", "Spielweise", 0, 1, 1, KIND_BOOL, UNIT_NONE},
@@ -168,6 +169,7 @@ struct Plugin {
     p.click_level = Cont(P_CLICK_LEVEL);
     p.mix = Cont(P_MIX);
     p.output_db = Cont(P_OUTPUT);
+    p.stereo = Cont(P_STEREO);
     p.midi_on = Int(P_MIDI_ON) != 0;
     p.click_on = Int(P_CLICK_ON) != 0;
     p.glide_mode = Int(P_GLIDE_MODE);
@@ -388,8 +390,9 @@ struct PageDef {
 };
 constexpr clap_id X = CLAP_INVALID_ID;
 const PageDef kPages[] = {
-    {"Resonator", {P_STRUCTURE, P_BRIGHTNESS, P_DAMPING, P_POSITION, P_INPUT_GAIN,
-                   P_CLICK_LEVEL, P_MIX, P_OUTPUT}},
+    // Plaetze 5-8 sind frei fuer die Modellwahl (naechste Version).
+    {"Resonator", {P_STRUCTURE, P_BRIGHTNESS, P_DAMPING, P_POSITION, X, X, X, X}},
+    {"Pegel", {P_INPUT_GAIN, P_CLICK_LEVEL, P_STEREO, P_MIX, P_OUTPUT, X, X, X}},
     {"Spielweise", {P_ROOT, P_MODE, P_MANUAL_DEGREE, P_MANUAL_OCTAVE, P_MIDI_ON, P_CLICK_ON,
                     P_GLIDE_MODE, P_GLIDE_TIME}},
     {"Akkorde", {P_CHORD_BASE + 0, P_CHORD_BASE + 1, P_CHORD_BASE + 2, P_CHORD_BASE + 3,

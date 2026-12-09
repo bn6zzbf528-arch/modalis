@@ -156,6 +156,22 @@ static void TestEngine(float sr) {
   std::printf("  Pegel 220 Hz: %.5f, 233 Hz: %.5f, Spitze %.3f\n", at220, at233, peak);
   CHECK(at220 > 5.0 * at233);
 
+  // Stereo: Position 50 % loescht gerade Moden aus -> rechts darf trotzdem
+  // nicht still sein (Standard-Stereobreite 25 %)
+  {
+    Engine s;
+    s.Init(sr);
+    EngineParams q = p;
+    q.position = 0.5f;
+    s.NoteOn(57, 1.0f, q);
+    std::vector<float> l(4800), r(4800);
+    s.Process(q, nullptr, nullptr, l.data(), r.data(), 4800);
+    double el = 0, er = 0;
+    for (int i = 0; i < 4800; ++i) { el += l[i] * l[i]; er += r[i] * r[i]; }
+    std::printf("  Stereo bei Position 50 %%: L %.3f  R %.3f\n", el, er);
+    CHECK(er > 0.25 * el);
+  }
+
   // Dreiklang C-Dur auf Note C4: 261.6 / 329.6 / 392 Hz muessen klingen
   e.Reset();
   for (auto& d : p.degrees) d.chord_type = CHORD_TRIAD;

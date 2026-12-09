@@ -28,6 +28,7 @@ struct EngineParams {
   float click_level = 0.7f;   // 0..1, wird mit der Velocity multipliziert
   float mix = 1.0f;           // 0 = nur trocken, 1 = nur Resonator
   float output_db = 0.0f;
+  float stereo = 0.25f;       // 0 = mono (Summe), 1 = ungerade Moden links / gerade rechts
   // Spielweise
   bool midi_on = true;
   bool click_on = true;

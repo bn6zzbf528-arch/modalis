@@ -24,6 +24,8 @@ eigene Bank aus 15 resonanten Filtern („Moden“).
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/CLAP/Modalis.clap
    ```
 
+   **Tipp:** Bitwig merkt sich Plugins, die einmal nicht geladen werden konnten.
+   Lege Modalis deshalb in den Benutzer-Ordner `~/Library/Audio/Plug-Ins/CLAP/`.
 6. In Bitwig: Einstellungen → *Locations* → bei den Plug-in-Ordnern prüfen, dass
    der CLAP-Ordner gelistet ist, dann neu scannen. Modalis erscheint unter
    den Audio-Effekten.
@@ -36,11 +38,12 @@ Das Plugin ist ein „Universal Binary“ und läuft auf Intel- und Apple-Silico
   regt den Resonator an (Drums, Rauschen, Plucks funktionieren gut).
 - **Als Instrument:** Auf eine Instrumentenspur legen (ohne Instrument davor).
   MIDI-Noten wählen den Akkord und lösen den Klick aus.
-- Die Regler liegen auf fünf Remote-Control-Seiten:
+- Die Regler liegen auf sechs Remote-Control-Seiten:
 
 | Seite | Regler |
 |---|---|
-| Resonator | Structure, Brightness, Damping, Position, Eingang, Klick, Mix, Ausgang |
+| Resonator | Structure, Brightness, Damping, Position (Plätze 5–8 frei für die Modellwahl) |
+| Pegel | Eingang, Klick, Stereo, Mix, Ausgang |
 | Spielweise | Grundton, Modus, Stufe, Oktave, MIDI an/aus, Klick an/aus, Glide-Modus, Glidezeit |
 | Akkorde | Akkordtyp für Stufe I … VII |
 | Umkehrungen | Umkehrung für Stufe I … VII |
@@ -51,6 +54,11 @@ Modus) gerundet – liegt sie genau zwischen zwei Skalentönen, wird abgerundet.
 Ihre Stufe bestimmt, welcher Akkord erklingt, z. B. in C-Ionisch: Taste D →
 Stufe II → Dreiklang D-F-A. Ist **MIDI aus**, wählst du Stufe und Oktave mit
 den Reglern „Stufe“ und „Oktave“.
+
+**Stereo:** Wie bei Rings gehen ungerade Moden nach links, gerade nach rechts.
+Steht Position auf 50 %, fallen die geraden Moden weg (Anschlag in der Mitte) –
+der Regler „Stereo“ mischt deshalb einen Teil jeder Seite in die andere
+(0 % = mono, 100 % = harte Trennung wie Rings mit zwei Kabeln).
 
 ## Hörvergleich mit dem Original (Cardinal / VCV Rack)
 
