@@ -44,11 +44,15 @@ jobs:
           ls -laR build/Modalis.clap
           plutil -p build/Modalis.clap/Contents/Info.plist
           codesign -dvv build/Modalis.clap 2>&1
-          otool -l build/Modalis.clap/Contents/MacOS/Modalis | grep -A4 LC_BUILD_VERSION | head -12
+          otool -l build/Modalis.clap/Contents/MacOS/Modalis | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN" | head -20
+          sw_vers
           otool -L build/Modalis.clap/Contents/MacOS/Modalis
           ./build/modalis_bundle_test build/Modalis.clap
           mkdir dist
           ditto -c -k --keepParent build/Modalis.clap dist/Modalis.clap.zip
+          # Pruefprogramm: laedt das Plugin wie Bitwig und nennt den genauen Fehler
+          cp build/modalis_bundle_test dist/Modalis-Pruefung
+          codesign --force --sign - dist/Modalis-Pruefung
 
       - name: Paket schnueren (Windows)
         if: runner.os == 'Windows'
