@@ -560,10 +560,10 @@ void PluginOnMainThread(const clap_plugin_t*) {}
 // ===========================================================================
 
 #ifndef MODALIS_PLUGIN_ID
-#define MODALIS_PLUGIN_ID "io.github.modalis.modalis"
+#define MODALIS_PLUGIN_ID "io.github.bn6zzbf528-arch.modalis"
 #endif
 #ifndef MODALIS_URL
-#define MODALIS_URL "https://github.com/"
+#define MODALIS_URL "https://github.com/bn6zzbf528-arch/modalis"
 #endif
 
 const char* kFeatures[] = {CLAP_PLUGIN_FEATURE_AUDIO_EFFECT, CLAP_PLUGIN_FEATURE_FILTER,
