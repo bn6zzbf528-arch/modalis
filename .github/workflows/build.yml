@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             artifact: Modalis-macOS
           - os: windows-latest
             artifact: Modalis-Windows
